@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d20">
+    <title>Vice City | 100% Completion Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon">🌴</span>
+            <div>
+                <h1>VICE CITY</h1>
+                <p>100% COMPLETION TRACKER</p>
+            </div>
+        </div>
+
+        <div class="header-progress">
+            <div class="progress-info">
+                <span>OVERALL COMPLETION</span>
+                <strong id="overallPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div id="overallProgress" class="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-heading">MENU</div>
+
+            <button class="nav-item active" data-page="dashboard">◈ Dashboard</button>
+            <button class="nav-item" data-page="missions">▣ Story Missions</button>
+            <button class="nav-item" data-page="activities">◉ Side Activities</button>
+            <button class="nav-item" data-page="collectibles">✦ Collectibles</button>
+            <button class="nav-item" data-page="assets">▤ Assets & Businesses</button>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-heading">YOUR PROGRESS</div>
+            <div id="categoryProgress" class="category-progress"></div>
+
+            <div class="sidebar-bottom">
+                <button id="exportButton" class="utility-button">↓ Export Progress</button>
+                <button id="importButton" class="utility-button">↑ Import Progress</button>
+                <button id="resetButton" class="utility-button danger">↻ Reset Progress</button>
+                <input type="file" id="importFile" accept=".json" hidden>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">WELCOME TO THE CITY</p>
+                    <h2 id="pageTitle">Your Vice City Journey</h2>
+                    <p id="pageDescription">Track every mission, challenge and collectible.</p>
+                </div>
+                <div class="game-label">GRAND THEFT AUTO: VICE CITY</div>
+            </section>
+
+            <section id="dashboardPage" class="page active">
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-label">COMPLETED</span>
+                        <strong id="completedCount">0</strong>
+                        <span class="stat-caption">Tasks completed</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">REMAINING</span>
+                        <strong id="remainingCount">0</strong>
+                        <span class="stat-caption">Tasks remaining</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">TOTAL TASKS</span>
+                        <strong id="totalCount">0</strong>
+                        <span class="stat-caption">For 100% completion</span>
+                    </article>
+
+                    <article class="stat-card highlight-card">
+                        <span class="stat-label">COMPLETION</span>
+                        <strong id="dashboardPercent">0%</strong>
+                        <span class="stat-caption">Your current progress</span>
+                    </article>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TRACK YOUR JOURNEY</p>
+                        <h3>Completion Categories</h3>
+                    </div>
+                </div>
+
+                <div id="dashboardCategories" class="category-grid"></div>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+                        <h3>Continue Playing</h3>
+                    </div>
+                </div>
+
+                <div id="recentTasks" class="task-list"></div>
+
+            </section>
+
+            <section id="missionsPage" class="page">
+                <div class="toolbar">
+                    <input type="search" id="missionSearch" placeholder="Search missions...">
+                    <select id="missionFilter">
+                        <option value="all">All missions</option>
+                        <option value="incomplete">Incomplete</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div id="missionsList" class="task-list"></div>
+            </section>
+
+            <section id="activitiesPage" class="page">
+                <div id="activitiesList" class="task-list"></div>
+            </section>
+
+            <section id="collectiblesPage" class="page">
+                <div id="collectiblesList" class="task-list"></div>
+            </section>
+
+            <section id="assetsPage" class="page">
+                <div id="assetsList" class="task-list"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+            <p class="eyebrow">MISSION INFORMATION</p>
+            <h2 id="modalTitle">Task title</h2>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>VICE CITY 100% TRACKER <span>•</span> YOUR CITY. YOUR COMPLETION.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
